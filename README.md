@@ -3,11 +3,11 @@
 Prototype réalisé pour le cas pratique M Education (stage Ingénieur IA & Automatisation).
 **Données 100 % fictives** (familles et écoles). HubSpot et l'envoi d'emails sont simulés.
 
-## Démo (3 min 50)
+## Démo (4 min)
 
-[![Exécution du workflow sur les 10 demandes de test : 10 qualifiées](docs/apercu_workflow.jpg)](demo.mp4)
+https://github.com/user-attachments/assets/97e1bdac-e175-4dc1-b3db-40d831956356
 
-**[▶ Voir la vidéo `demo.mp4`](demo.mp4)** : envoi d'une demande par le formulaire (enfant de 9 ans, hors tranche d'âge : refus poli, école « à déterminer »), puis exécution sur les 10 demandes de test, toutes qualifiées, et lecture des fiches pour l'équipe admissions.
+Dans la vidéo : envoi d'une demande par le formulaire (enfant de 9 ans, hors tranche d'âge : refus poli, école « à déterminer »), puis exécution sur les 10 demandes de test, toutes qualifiées, et lecture des fiches pour l'équipe admissions. Le fichier est aussi dans le dépôt : [`demo.mp4`](demo.mp4).
 
 ![Fiches équipe admissions : priorité, justification, école, brouillon](docs/apercu_resultats.jpg)
 
