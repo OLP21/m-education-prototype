@@ -1,0 +1,326 @@
+{
+  "name": "M Education – Qualification des demandes d'admission (prototype)",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Demande d'information – admissions",
+        "formDescription": "Prototype : formulaire de démonstration (données fictives uniquement).",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Nom du parent",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Âge de l'enfant",
+              "fieldType": "number",
+              "requiredField": false
+            },
+            {
+              "fieldLabel": "Arrondissement souhaité",
+              "fieldType": "text",
+              "requiredField": false
+            },
+            {
+              "fieldLabel": "Date de rentrée souhaitée",
+              "fieldType": "date",
+              "requiredField": false
+            },
+            {
+              "fieldLabel": "Langue(s) parlée(s) à la maison",
+              "fieldType": "text",
+              "requiredField": false
+            },
+            {
+              "fieldLabel": "Message",
+              "fieldType": "textarea",
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "onReceived",
+        "options": {
+          "respondWithOptions": {
+            "values": {
+              "formSubmittedText": "Merci, votre demande a bien été reçue. L'équipe admissions revient vers vous rapidement."
+            }
+          }
+        }
+      },
+      "id": "5429f1cd-a506-4eb5-abb7-d51006eae9e4",
+      "name": "Formulaire d'admission",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "c0d07cc1-d385-46ca-9306-9ce2f64f0416"
+    },
+    {
+      "parameters": {},
+      "id": "4e985956-7345-43ce-bee7-b0a3ceea0b28",
+      "name": "Tester avec 10 demandes",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// n8n Code node \"10 demandes fictives\" (mode : Run Once for All Items)\nreturn [\n {\n  \"parent\": \"Claire Martin\",\n  \"email\": \"claire.martin@example.com\",\n  \"age_enfant\": 3,\n  \"arrondissement\": \"15e\",\n  \"rentree\": \"2027-01-11\",\n  \"langue_maison\": \"français\",\n  \"message\": \"Bonjour, nous déménageons dans le 15e en janvier et cherchons une place pour notre fille de 3 ans. Est-il possible de visiter rapidement ?\"\n },\n {\n  \"parent\": \"James Carter\",\n  \"email\": \"james.carter@example.com\",\n  \"age_enfant\": 4,\n  \"arrondissement\": \"16e\",\n  \"rentree\": \"2027-02-01\",\n  \"langue_maison\": \"anglais\",\n  \"message\": \"Hello, we are relocating from London next month. Our son is 4 and only speaks English. Do you have availability in February?\"\n },\n {\n  \"parent\": \"Sofia Rossi\",\n  \"email\": \"sofia.rossi@example.com\",\n  \"age_enfant\": 2,\n  \"arrondissement\": \"17e\",\n  \"rentree\": \"2027-09-01\",\n  \"langue_maison\": \"italien\",\n  \"message\": \"Bonjour, je souhaite inscrire ma fille pour la rentrée de septembre. Quels sont vos tarifs ?\"\n },\n {\n  \"parent\": \"Karim Benali\",\n  \"email\": \"karim.benali@example.com\",\n  \"age_enfant\": 5,\n  \"arrondissement\": \"8e\",\n  \"rentree\": \"2028-09-01\",\n  \"langue_maison\": \"français\",\n  \"message\": \"Nous nous renseignons pour plus tard, pas d'urgence.\"\n },\n {\n  \"parent\": \"Emma Leroy\",\n  \"email\": \"emma.leroy@example.com\",\n  \"age_enfant\": null,\n  \"arrondissement\": \"\",\n  \"rentree\": \"\",\n  \"langue_maison\": \"français\",\n  \"message\": \"Bonjour, pouvez-vous me rappeler ?\"\n },\n {\n  \"parent\": \"Hannah Schmidt\",\n  \"email\": \"hannah.schmidt@example.com\",\n  \"age_enfant\": 3,\n  \"arrondissement\": \"7e\",\n  \"rentree\": \"2027-03-01\",\n  \"langue_maison\": \"allemand et anglais\",\n  \"message\": \"Hi, my husband is French and I am German, we want our daughter to grow up bilingual. Could we book a visit in January?\"\n },\n {\n  \"parent\": \"Lucas Moreau\",\n  \"email\": \"lucas.moreau@example.com\",\n  \"age_enfant\": 9,\n  \"arrondissement\": \"15e\",\n  \"rentree\": \"2027-09-01\",\n  \"langue_maison\": \"français\",\n  \"message\": \"Bonjour, avez-vous une place en CE2 pour mon fils ?\"\n },\n {\n  \"parent\": \"Aïcha Diallo\",\n  \"email\": \"aicha.diallo@example.com\",\n  \"age_enfant\": 3,\n  \"arrondissement\": \"11e\",\n  \"rentree\": \"2027-01-04\",\n  \"langue_maison\": \"français et wolof\",\n  \"message\": \"Bonjour, notre crèche ferme fin décembre, nous cherchons une solution dès janvier. C'est urgent pour nous.\"\n },\n {\n  \"parent\": \"Thomas Petit\",\n  \"email\": \"thomas.petit@example.com\",\n  \"age_enfant\": 4,\n  \"arrondissement\": \"16e\",\n  \"rentree\": \"2027-04-15\",\n  \"langue_maison\": \"français\",\n  \"message\": \"Bonjour, mon fils est actuellement scolarisé dans une autre école bilingue mais nous ne sommes pas satisfaits. Une arrivée en cours d'année est-elle possible ?\"\n },\n {\n  \"parent\": \"Mei Chen\",\n  \"email\": \"mei.chen@example.com\",\n  \"age_enfant\": 2,\n  \"arrondissement\": \"17e\",\n  \"rentree\": \"2027-09-01\",\n  \"langue_maison\": \"mandarin et anglais\",\n  \"message\": \"Hello, is there a waiting list for September 2027? Our daughter will be 2 and a half.\"\n }\n].map(d => ({ json: d }));\n"
+      },
+      "id": "051fed1c-9022-4a7f-bc8e-93f8354debc3",
+      "name": "10 demandes fictives",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// n8n Code node \"Préparer la demande\" (mode : Run Once for Each Item)\n// Normalise une demande (formulaire n8n ou jeu de test) et construit la requête Gemini.\nconst MODEL = 'gemini-3.5-flash-lite'; // à remplacer par le modèle Gemini disponible dans Google AI Studio si besoin\n\n// Liste d'écoles FICTIVE pour le prototype (à remplacer par la vraie liste M Education)\nconst ECOLES = [\n  { nom: 'École A – Paris 7e', arrondissements: ['7e', '6e', '15e'] },\n  { nom: 'École B – Paris 8e', arrondissements: ['8e', '9e', '17e'] },\n  { nom: 'École C – Paris 15e', arrondissements: ['15e', '14e'] },\n  { nom: 'École D – Paris 16e', arrondissements: ['16e'] },\n  { nom: 'École E – Paris 17e', arrondissements: ['17e', '18e'] },\n  { nom: 'École F – Paris 11e', arrondissements: ['11e', '3e', '4e', '12e', '20e'] }\n];\n\nconst src = $json;\nconst pick = (...keys) => { for (const k of keys) if (src[k] !== undefined && src[k] !== null && src[k] !== '') return src[k]; return ''; };\nconst demande = {\n  parent: pick('parent', 'Nom du parent'),\n  email: pick('email', 'Email'),\n  age_enfant: pick('age_enfant', \"Âge de l'enfant\"),\n  arrondissement: pick('arrondissement', 'Arrondissement souhaité'),\n  rentree: pick('rentree', 'Date de rentrée souhaitée'),\n  langue_maison: pick('langue_maison', 'Langue(s) parlée(s) à la maison'),\n  message: pick('message', 'Message'),\n  recue_le: new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' })\n};\n\n// Faits calculés en code (fiables) plutôt que par le modèle : délai avant la rentrée et tranche d'âge\nconst jours = demande.rentree ? Math.round((new Date(demande.rentree) - new Date(demande.recue_le)) / 86400000) : null;\nconst age = demande.age_enfant === '' ? null : Number(demande.age_enfant);\nconst faits = {\n  delai_rentree_jours: jours,\n  delai_rentree_mois: jours === null ? null : Math.round(jours / 30.4 * 10) / 10,\n  age_dans_la_tranche_2_6_ans: age === null ? null : (age >= 2 && age <= 6)\n};\n\nconst consignes = `Tu es l'assistant de l'équipe admissions d'un réseau d'écoles maternelles bilingues (français-anglais) à Paris, qui accueille les enfants de 2 à 6 ans.\nTu qualifies chaque demande d'une famille et prépares un brouillon de réponse que l'équipe relira avant envoi.\n\nLes faits calculés (délai avant la rentrée, tranche d'âge) sont fiables : utilise-les tels quels, ne recalcule jamais une date.\n\nRègles de priorité :\n- \"haute\" : enfant de 2 à 6 ans ET délai de rentrée de 92 jours ou moins, OU urgence clairement exprimée par la famille (dans ce cas, urgence = true).\n- \"moyenne\" : enfant de 2 à 6 ans et délai de rentrée entre 93 et 365 jours.\n- \"basse\" : rentrée dans plus de 12 mois, enfant hors de la tranche 2-6 ans, ou demande trop incomplète pour être évaluée.\n\nÉcole suggérée : recopie exactement le nom d'une école de cette liste qui couvre l'arrondissement demandé ; si aucune ne convient ou si l'enfant est hors tranche d'âge, réponds \"à déterminer\".\n${ECOLES.map(e => `- ${e.nom} (secteurs : ${e.arrondissements.join(', ')})`).join('\\n')}\n\nBrouillon : rédige dans la langue du message du parent (\"fr\" ou \"en\"). Ton chaleureux et professionnel, 80 à 150 mots.\nNe promets jamais de place ni de tarif. Propose une visite ou un appel. Si des informations manquent, demande-les poliment.\nSi l'enfant est hors tranche d'âge, explique-le avec tact.\nN'invente aucune information absente de la demande (sexe ou prénom de l'enfant, situation familiale…) : si tu ne sais pas, écris \"votre enfant\".\nSigne \"L'équipe admissions\" (ou \"The admissions team\" en anglais). N'utilise aucun texte entre crochets.`;\n\nconst schema = {\n  type: 'OBJECT',\n  properties: {\n    priorite: { type: 'STRING', enum: ['haute', 'moyenne', 'basse'] },\n    urgence: { type: 'BOOLEAN' },\n    justification: { type: 'STRING' },\n    ecole_suggeree: { type: 'STRING', enum: [...ECOLES.map(e => e.nom), 'à déterminer'] },\n    langue_reponse: { type: 'STRING', enum: ['fr', 'en'] },\n    informations_manquantes: { type: 'ARRAY', items: { type: 'STRING' } },\n    brouillon_objet: { type: 'STRING' },\n    brouillon_corps: { type: 'STRING' }\n  },\n  required: ['priorite', 'urgence', 'justification', 'ecole_suggeree', 'langue_reponse', 'informations_manquantes', 'brouillon_objet', 'brouillon_corps']\n};\n\nreturn {\n  json: {\n    demande,\n    faits,\n    model: MODEL,\n    ecoles: ECOLES.map(e => e.nom),\n    gemini_body: {\n      systemInstruction: { parts: [{ text: consignes }] },\n      contents: [{ role: 'user', parts: [{ text: 'Demande reçue le ' + demande.recue_le + ' :\\n' + JSON.stringify(demande, null, 2) + '\\n\\nFaits calculés :\\n' + JSON.stringify(faits, null, 2) }] }],\n      generationConfig: { temperature: 0.2, responseMimeType: 'application/json', responseSchema: schema }\n    }\n  }\n};\n",
+        "mode": "runOnceForEachItem"
+      },
+      "id": "3b6bf692-f4e1-40f5-8515-4420e58cd95b",
+      "name": "Préparer la demande",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/{{ $json.model }}:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.gemini_body) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 4000
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "0ee8ec7d-fdec-43bd-99ec-388c87f58b13",
+      "name": "Gemini – qualification",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        100
+      ],
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "// n8n Code node \"Contrôle du JSON\" (mode : Run Once for Each Item)\n// Vérifie la sortie de Gemini avant toute action. Si quelque chose ne va pas, la demande part en circuit manuel.\nconst prep = $('Préparer la demande').item.json;\nconst erreurs = [];\nlet r = null;\n\nconst texte = $json?.candidates?.[0]?.content?.parts?.[0]?.text;\nif (!texte) erreurs.push('réponse Gemini vide ou bloquée (' + ($json?.candidates?.[0]?.finishReason || $json?.promptFeedback?.blockReason || 'raison inconnue') + ')');\nelse {\n  try { r = JSON.parse(texte); } catch (e) { erreurs.push('JSON illisible'); }\n}\n\nif (r) {\n  for (const champ of ['priorite', 'justification', 'ecole_suggeree', 'langue_reponse', 'brouillon_objet', 'brouillon_corps'])\n    if (typeof r[champ] !== 'string' || !r[champ].trim()) erreurs.push('champ manquant : ' + champ);\n  if (r.priorite && !['haute', 'moyenne', 'basse'].includes(r.priorite)) erreurs.push('priorité inconnue : ' + r.priorite);\n  if (r.langue_reponse && !['fr', 'en'].includes(r.langue_reponse)) erreurs.push('langue inconnue : ' + r.langue_reponse);\n  if (r.ecole_suggeree && r.ecole_suggeree !== 'à déterminer' && !prep.ecoles.includes(r.ecole_suggeree)) erreurs.push('école inventée : ' + r.ecole_suggeree);\n  // Contrôle de cohérence avec les faits calculés en code\n  const f = prep.faits || {};\n  if (r.priorite === 'haute' && f.delai_rentree_jours > 92 && r.urgence !== true) erreurs.push('priorité haute incohérente : rentrée dans ' + f.delai_rentree_jours + ' jours sans urgence');\n  if (r.priorite === 'moyenne' && f.delai_rentree_jours !== null && f.delai_rentree_jours > 365) erreurs.push('priorité moyenne incohérente : rentrée dans plus d\\'un an');\n  const corps = r.brouillon_corps || '';\n  const mots = corps.split(/\\s+/).filter(Boolean).length;\n  if (mots < 40 || mots > 250) erreurs.push('brouillon de ' + mots + ' mots (attendu 40 à 250)');\n  if (/\\[[^\\]]*\\]/.test(corps)) erreurs.push('texte à compléter entre crochets dans le brouillon');\n  if (/\\d+\\s?(€|euros?)/i.test(corps)) erreurs.push('le brouillon mentionne un tarif');\n}\n\nreturn {\n  json: {\n    valide: erreurs.length === 0,\n    erreurs,\n    demande: prep.demande,\n    qualification: r\n  }\n};\n",
+        "mode": "runOnceForEachItem"
+      },
+      "id": "cbca4731-43ec-4e13-a014-b219d6528079",
+      "name": "Contrôle du JSON",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c2776569-eed4-4c56-9746-2f275c8e0f75",
+              "leftValue": "={{ $json.valide }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "899f507c-c5e9-465f-a1a0-4ee4ea15e715",
+      "name": "JSON valide ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1160,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// n8n Code node \"Fiche équipe admissions\" (mode : Run Once for Each Item)\n// Ce que l'équipe verrait : la priorité, l'école, le brouillon à relire, et l'action prévue.\nconst q = $json.qualification, d = $json.demande;\nconst actions = {\n  haute: 'Tâche HubSpot prioritaire pour l\\'équipe admissions (rappel sous 24 h, relance si non traitée)',\n  moyenne: 'Brouillon de réponse à relire et envoyer',\n  basse: 'Brouillon de réponse à relire ; contact ajouté au suivi long terme'\n};\nreturn {\n  json: {\n    statut: 'qualifiée',\n    famille: d.parent,\n    email: d.email,\n    priorite: q.priorite,\n    justification: q.justification,\n    ecole_suggeree: q.ecole_suggeree,\n    informations_manquantes: q.informations_manquantes.join(', ') || 'aucune',\n    action_prevue: actions[q.priorite],\n    brouillon_objet: q.brouillon_objet,\n    brouillon_corps: q.brouillon_corps\n  }\n};\n",
+        "mode": "runOnceForEachItem"
+      },
+      "id": "ec5741c6-cfca-4103-8273-916cf6c2702d",
+      "name": "Fiche équipe admissions",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1400,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// n8n Code node \"Circuit manuel\" (mode : Run Once for Each Item)\n// Si Gemini échoue ou renvoie une sortie invalide, la demande n'est pas perdue : elle repart vers l'équipe, avec la raison.\nlet d = $json.demande, raison = ($json.erreurs || []).join('; ');\nif ($json.error) { // cas d'une erreur HTTP (clé invalide, quota, modèle introuvable…)\n  const m = String($json.error.message || $json.error);\n  raison = 'appel Gemini en échec : ' + (m.match(/\"message\\\\*\":\\s*\\\\*\"([^\"\\\\]+)/)?.[1] || m.slice(0, 200));\n}\nreturn {\n  json: {\n    statut: 'à traiter manuellement',\n    famille: d.parent,\n    email: d.email,\n    message: d.message,\n    raison,\n    action_prevue: 'Alerte envoyée à l\\'équipe admissions + entrée dans le journal des erreurs'\n  }\n};\n",
+        "mode": "runOnceForEachItem"
+      },
+      "id": "c8034bfa-730d-4a0f-b0f3-c588cde4fb9e",
+      "name": "Circuit manuel",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1400,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Prototype – qualification des demandes d'admission\nGemini attribue une priorité, suggère une école (liste fictive) et rédige un brouillon dans la langue du parent.\n**Contrôle du JSON** : toute sortie invalide (JSON illisible, école inventée, tarif, texte entre crochets, longueur) part en **circuit manuel** au lieu d'être utilisée.\nDonnées 100 % fictives. HubSpot et l'envoi réel d'emails sont volontairement simulés.",
+        "height": 220,
+        "width": 620
+      },
+      "id": "98562b1a-6351-4c9a-962c-e96859b66a59",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -300
+      ]
+    }
+  ],
+  "connections": {
+    "Formulaire d'admission": {
+      "main": [
+        [
+          {
+            "node": "Préparer la demande",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tester avec 10 demandes": {
+      "main": [
+        [
+          {
+            "node": "10 demandes fictives",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "10 demandes fictives": {
+      "main": [
+        [
+          {
+            "node": "Préparer la demande",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer la demande": {
+      "main": [
+        [
+          {
+            "node": "Gemini – qualification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini – qualification": {
+      "main": [
+        [
+          {
+            "node": "Contrôle du JSON",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Circuit manuel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contrôle du JSON": {
+      "main": [
+        [
+          {
+            "node": "JSON valide ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "JSON valide ?": {
+      "main": [
+        [
+          {
+            "node": "Fiche équipe admissions",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Circuit manuel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
